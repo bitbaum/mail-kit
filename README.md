@@ -102,7 +102,8 @@ button, plain-text twin and footer rules live here, once.
 ```ts
 import { renderMail, sendMail, listUnsubscribeHeaders, signUnsubscribe } from "@bitbaum/mail-kit";
 
-const brand = { name: "Heidi", url: "https://heidi.orangecat.ch", accent: "#d9232d", onAccent: "#ffffff", accentDark: "#ff5a62" };
+// appUrl: the app's own public address, from its configuration.
+const brand = { name: "Heidi", url: appUrl, accent: "#d9232d", onAccent: "#ffffff", accentDark: "#ff5a62" };
 
 const { html, text } = renderMail(brand, {
   lang: "de-CH",
@@ -111,7 +112,7 @@ const { html, text } = renderMail(brand, {
   blocks: [
     { type: "paragraph", text: "Drei Minuten jetzt, und sie bleiben ein paar Tage länger." },
     { type: "stats", items: [{ value: "8", label: "fällig" }, { value: "3", label: "Tage in Folge" }] },
-    { type: "button", label: "Jetzt üben", url: "https://heidi.orangecat.ch/practice" },
+    { type: "button", label: "Jetzt üben", url: `${appUrl}/practice` },
   ],
   footer: {
     reason: "Sie bekommen das, weil Sie Erinnerungen eingeschaltet haben.",
